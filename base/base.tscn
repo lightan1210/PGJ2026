@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cessko3x41a8t"]
+
+[ext_resource type="Script" uid="uid://clvv0vkhgasdp" path="res://base/base.gd" id="1_mftly"]
+[ext_resource type="Texture2D" uid="uid://b4fluepibls5u" path="res://icon.svg" id="2_m7viw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g5ejs"]
+
+[node name="Base" type="Node2D" unique_id=73343959]
+script = ExtResource("1_mftly")
+
+[node name="Imagen" type="Sprite2D" parent="." unique_id=503196100]
+texture = ExtResource("2_m7viw")
+
+[node name="Vida" type="ProgressBar" parent="Imagen" unique_id=956725586]
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="Area" type="Area2D" parent="." unique_id=611260348]
+
+[node name="Colision" type="CollisionShape2D" parent="Area" unique_id=324600483]
+shape = SubResource("CircleShape2D_g5ejs")

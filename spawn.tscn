@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cfjlsr150mbvc"]
+
+[ext_resource type="Script" uid="uid://bnto3gbvn356s" path="res://spawn.gd" id="1_3a72r"]
+[ext_resource type="Script" uid="uid://dwnu7g871oydh" path="res://gr_spawn.gd" id="2_yqulk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3a72r"]
+
+[node name="Spawn" type="Node2D" unique_id=1937644757 node_paths=PackedStringArray("temporizador")]
+script = ExtResource("1_3a72r")
+temporizador = NodePath("Timer")
+
+[node name="Imagen" type="Sprite2D" parent="." unique_id=557398142]
+script = ExtResource("2_yqulk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=321257460]
+
+[node name="Colision" type="CollisionShape2D" parent="Area2D" unique_id=481570438]
+shape = SubResource("CircleShape2D_3a72r")
+
+[node name="Timer" type="Timer" parent="." unique_id=1758447968]
+wait_time = 0.25
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

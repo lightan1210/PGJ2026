@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://b3mgv8dq6s6kh"]
+
+[ext_resource type="Script" uid="uid://cqus8toywrm87" path="res://enemigo/enemigo.gd" id="1_becj5"]
+[ext_resource type="Texture2D" uid="uid://omv6a10kuu32" path="res://enemigo/assets/fotogramas/fotograma0000.png" id="3_helqk"]
+[ext_resource type="Script" uid="uid://dhc2vsj8vb4lo" path="res://enemigo/gr_enemigo.gd" id="3_moxti"]
+[ext_resource type="Texture2D" uid="uid://dg7fd2u626tae" path="res://enemigo/assets/fotogramas/fotograma0001.png" id="4_1a6m3"]
+[ext_resource type="Texture2D" uid="uid://ctcbffr7lhwye" path="res://enemigo/assets/fotogramas/fotograma0002.png" id="5_scn0s"]
+[ext_resource type="Texture2D" uid="uid://cdonhk5cf6dny" path="res://enemigo/assets/fotogramas/fotograma0003.png" id="6_immuk"]
+[ext_resource type="Texture2D" uid="uid://bahbaju25aht1" path="res://enemigo/assets/fotogramas/fotograma0004.png" id="7_sy3vj"]
+[ext_resource type="Texture2D" uid="uid://hr362ymrhkbg" path="res://enemigo/assets/fotogramas/fotograma0005.png" id="8_2hv23"]
+[ext_resource type="Texture2D" uid="uid://bk5mqhsuotp7d" path="res://enemigo/assets/fotogramas/fotograma0006.png" id="9_5jrdy"]
+[ext_resource type="Texture2D" uid="uid://c3f8sq0g6q35p" path="res://enemigo/assets/fotogramas/fotograma0007.png" id="10_jt8j5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_helqk"]
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s3efq"]
+radius = 54.34151
+
+[sub_resource type="Animation" id="Animation_5u0ep"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_hft8b"]
+resource_name = "correr"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Imagen:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_helqk"), ExtResource("4_1a6m3"), ExtResource("5_scn0s"), ExtResource("6_immuk"), ExtResource("7_sy3vj"), ExtResource("8_2hv23"), ExtResource("9_5jrdy"), ExtResource("10_jt8j5")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5u0ep"]
+_data = {
+&"RESET": SubResource("Animation_5u0ep"),
+&"correr": SubResource("Animation_hft8b")
+}
+
+[node name="Enemigo" type="PathFollow2D" unique_id=1484363788]
+z_index = 2
+rotates = false
+loop = false
+script = ExtResource("1_becj5")
+velocidad = 400.0
+
+[node name="Imagen" type="Sprite2D" parent="." unique_id=2060613796 node_paths=PackedStringArray("animaciones")]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_helqk")
+script = ExtResource("3_moxti")
+animaciones = NodePath("../Animaciones")
+
+[node name="Vida" type="ProgressBar" parent="Imagen" unique_id=1855500026]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1076.0
+offset_top = -363.0
+offset_right = -52.0
+offset_bottom = -235.0
+grow_horizontal = 2
+pivot_offset = Vector2(512, 64)
+theme_override_font_sizes/font_size = 64
+theme_override_styles/fill = SubResource("StyleBoxFlat_helqk")
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="Area" type="Area2D" parent="." unique_id=2000621847]
+
+[node name="Colision" type="CollisionShape2D" parent="Area" unique_id=1615139785]
+shape = SubResource("CircleShape2D_s3efq")
+
+[node name="Animaciones" type="AnimationPlayer" parent="." unique_id=367775349]
+libraries/ = SubResource("AnimationLibrary_5u0ep")
+autoplay = &"correr"
+speed_scale = 2.0

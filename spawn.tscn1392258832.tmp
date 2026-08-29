@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cfjlsr150mbvc"]
+
+[ext_resource type="Script" uid="uid://bnto3gbvn356s" path="res://spawn.gd" id="1_3a72r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7xaro"]
+
+[node name="Spawn" type="Area2D" unique_id=1701877629]
+script = ExtResource("1_3a72r")
+
+[node name="Imagen" type="Sprite2D" parent="." unique_id=557398142]
+
+[node name="Colision" type="CollisionShape2D" parent="." unique_id=102247875]
+shape = SubResource("CircleShape2D_7xaro")
+
+[node name="Timer" type="Timer" parent="." unique_id=1758447968]

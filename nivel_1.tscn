@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bewmt6yskr1y5"]
+
+[ext_resource type="Script" uid="uid://sowjtscoqv8x" path="res://game_manager.gd" id="1_xi31o"]
+[ext_resource type="PackedScene" uid="uid://cfjlsr150mbvc" path="res://spawn.tscn" id="2_eciuy"]
+[ext_resource type="PackedScene" uid="uid://cessko3x41a8t" path="res://base/base.tscn" id="3_2lask"]
+
+[sub_resource type="Curve2D" id="Curve2D_0ioig"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -41, 111, 0, 0, 0, 0, 439, 190, 0, 0, 0, 0, 200, 350, 0, 0, 0, 0, 394, 560, 0, 0, 0, 0, 825, 499, 0, 0, 0, 0, 633, 391, 0, 0, 0, 0, 767, 255, 0, 0, 0, 0, 1124, 256)
+}
+point_count = 8
+
+[node name="Nivel1" type="Node2D" unique_id=243069621]
+
+[node name="GameManager" type="Node" parent="." unique_id=1835225971]
+script = ExtResource("1_xi31o")
+
+[node name="CaminoEnemigos" type="Path2D" parent="GameManager" unique_id=993170870]
+curve = SubResource("Curve2D_0ioig")
+
+[node name="Spawn" parent="GameManager" unique_id=1937644757 node_paths=PackedStringArray("camino_enemigos") instance=ExtResource("2_eciuy")]
+camino_enemigos = NodePath("../CaminoEnemigos")
+
+[node name="Base" parent="GameManager" unique_id=73343959 instance=ExtResource("3_2lask")]
+position = Vector2(1153, 256)
