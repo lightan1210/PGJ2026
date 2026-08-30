@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b2j3pluwtg6ub"]
+
+[ext_resource type="Texture2D" uid="uid://dte78k6gwp4q4" path="res://defensor/Lechuza/Lechuza_Idle.png" id="1_21a04"]
+[ext_resource type="Texture2D" uid="uid://b5dx02qgnse1n" path="res://defensor/Lechuza/Lechuza_Attack.png" id="2_3v563"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_21a04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_3v563")
+}],
+"loop": false,
+"name": &"ataque",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_21a04")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]

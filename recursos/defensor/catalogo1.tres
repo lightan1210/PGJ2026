@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CatalogoAnimales" format=3 uid="uid://cvk7r51ute6t3"]
+
+[ext_resource type="Script" uid="uid://cvslp1kr7qa78" path="res://recursos/defensor/catalogo_animales.gd" id="1_8oa6o"]
+[ext_resource type="Resource" uid="uid://o53rqi2q5ix8" path="res://recursos/defensor/huina/huina.tres" id="1_w11rj"]
+[ext_resource type="Resource" uid="uid://cliyymrjcl4hp" path="res://recursos/defensor/lechuza/lechuza.tres" id="2_nql7d"]
+[ext_resource type="Resource" uid="uid://dnhvyoayf0to8" path="res://recursos/defensor/zorro/zorro.tres" id="3_sxoer"]
+
+[resource]
+script = ExtResource("1_8oa6o")
+metadata/_custom_type_script = "uid://cvslp1kr7qa78"

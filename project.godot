@@ -23,6 +23,10 @@ EventBus="*uid://crr1m6v7eb1m0"
 
 project/assembly_name="invasion del pueblo"
 
+[global_group]
+
+enemigos=""
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

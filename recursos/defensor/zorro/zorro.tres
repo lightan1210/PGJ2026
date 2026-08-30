@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResDefensor" format=3 uid="uid://dnhvyoayf0to8"]
+
+[ext_resource type="Script" uid="uid://bn5051dipjhvj" path="res://recursos/res_defensor.gd" id="2_ibgrf"]
+[ext_resource type="SpriteFrames" uid="uid://y6cuf18gvtgp" path="res://recursos/defensor/zorro/zorro_frames.tres" id="3_ibgrf"]
+
+[resource]
+script = ExtResource("2_ibgrf")
+sprites = ExtResource("3_ibgrf")
+dano = 1
+tiempo_espera_ataque = 0.25
+metadata/_custom_type_script = "uid://bn5051dipjhvj"

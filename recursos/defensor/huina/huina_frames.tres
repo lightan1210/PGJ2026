@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://ce4fpy6qf6wk"]
+
+[ext_resource type="Texture2D" uid="uid://dexlfjsfhqbvr" path="res://defensor/Huina/Huina_Idle.png" id="1_o3c3a"]
+[ext_resource type="Texture2D" uid="uid://d3s2quofssduu" path="res://defensor/Huina/Huina_Attack.png" id="2_oy1cw"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_o3c3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oy1cw")
+}],
+"loop": false,
+"name": &"ataque",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_o3c3a")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]

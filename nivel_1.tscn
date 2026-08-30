@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://sowjtscoqv8x" path="res://game_manager.gd" id="1_xi31o"]
 [ext_resource type="PackedScene" uid="uid://cfjlsr150mbvc" path="res://spawn.tscn" id="2_eciuy"]
 [ext_resource type="PackedScene" uid="uid://cessko3x41a8t" path="res://base/base.tscn" id="3_2lask"]
+[ext_resource type="PackedScene" uid="uid://bwnygv4e87tjc" path="res://puesto.tscn" id="9_34yp4"]
+[ext_resource type="PackedScene" uid="uid://60myhsi7aght" path="res://spawn_animales.tscn" id="9_h0wtr"]
 
 [sub_resource type="Curve2D" id="Curve2D_0ioig"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -41, 111, 0, 0, 0, 0, 439, 190, 0, 0, 0, 0, 200, 350, 0, 0, 0, 0, 394, 560, 0, 0, 0, 0, 825, 499, 0, 0, 0, 0, 633, 391, 0, 0, 0, 0, 767, 255, 0, 0, 0, 0, 1124, 256)
+"points": PackedVector2Array(0, 0, 0, 0, -41, 111, -39.530704, -77.597305, 39.530704, 77.597305, 439, 190, 76.13321, -83.453705, -76.13321, 83.453705, 200, 350, -92.238304, -7.3205004, 92.238304, 7.3205004, 401, 559, -16.1051, 42.458904, 16.1051, -42.458904, 818, 492, 26.353802, 30.746103, -26.353802, -30.746103, 633, 391, -48.315304, 38.066605, 48.315304, -38.066605, 767, 255, 0, 0, 0, 0, 1124, 256)
 }
 point_count = 8
 
@@ -18,8 +20,19 @@ script = ExtResource("1_xi31o")
 [node name="CaminoEnemigos" type="Path2D" parent="GameManager" unique_id=993170870]
 curve = SubResource("Curve2D_0ioig")
 
-[node name="Spawn" parent="GameManager" unique_id=1937644757 node_paths=PackedStringArray("camino_enemigos") instance=ExtResource("2_eciuy")]
+[node name="SpawnEnemigos" parent="GameManager" unique_id=1937644757 node_paths=PackedStringArray("camino_enemigos") instance=ExtResource("2_eciuy")]
 camino_enemigos = NodePath("../CaminoEnemigos")
 
 [node name="Base" parent="GameManager" unique_id=73343959 instance=ExtResource("3_2lask")]
 position = Vector2(1153, 256)
+
+[node name="SpawnAnimales" parent="GameManager" unique_id=41470437 instance=ExtResource("9_h0wtr")]
+
+[node name="Puesto" parent="GameManager/SpawnAnimales" unique_id=170568467 instance=ExtResource("9_34yp4")]
+position = Vector2(216, 212)
+
+[node name="Puesto2" parent="GameManager/SpawnAnimales" unique_id=403490545 instance=ExtResource("9_34yp4")]
+position = Vector2(362, 405)
+
+[node name="Puesto3" parent="GameManager/SpawnAnimales" unique_id=539513454 instance=ExtResource("9_34yp4")]
+position = Vector2(832, 362)

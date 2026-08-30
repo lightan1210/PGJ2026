@@ -6,6 +6,7 @@ signal actualizar_vida
 signal muerto
 signal llegada_base
 
+@warning_ignore("unused_signal")
 signal mirar_derecha(derecha: bool)
 
 @export var velocidad: float = 450.0
@@ -21,6 +22,7 @@ var vida_actual: int :
 			velocidad = 0.0
 			set_process(false)
 			muerto.emit()
+			queue_free()
 		
 @export var recompensa: int = 10
 @export var dano: int = 1
@@ -34,12 +36,12 @@ func _process(delta: float) -> void:
 	if progress_ratio >= 1.0:
 		llegada_a_base()
 
-func recibir_danio(cantidad: int) -> void:
+func recibir_dano(cantidad: int) -> void:
 	vida_actual = max(0, vida_actual - cantidad)
 
 func llegada_a_base() -> void:
 	print("EN BASE")
-	llegada_base.emit()
+	llegada_base.emit(dano)
 	EventBus.llegada_base.emit(dano)
 	set_process(false)
 	queue_free()

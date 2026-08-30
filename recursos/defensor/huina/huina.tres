@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResDefensor" format=3 uid="uid://o53rqi2q5ix8"]
+
+[ext_resource type="Script" uid="uid://bn5051dipjhvj" path="res://recursos/res_defensor.gd" id="1_hy4x7"]
+[ext_resource type="SpriteFrames" uid="uid://ce4fpy6qf6wk" path="res://recursos/defensor/huina/huina_frames.tres" id="2_f448j"]
+
+[resource]
+script = ExtResource("1_hy4x7")
+sprites = ExtResource("2_f448j")
+dano = 1
+tiempo_espera_ataque = 0.5
+metadata/_custom_type_script = "uid://bn5051dipjhvj"

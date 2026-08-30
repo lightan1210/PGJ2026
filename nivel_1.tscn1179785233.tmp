@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bewmt6yskr1y5"]
+
+[ext_resource type="Script" uid="uid://sowjtscoqv8x" path="res://game_manager.gd" id="1_xi31o"]
+[ext_resource type="PackedScene" uid="uid://cfjlsr150mbvc" path="res://spawn.tscn" id="2_eciuy"]
+[ext_resource type="Script" uid="uid://bn5051dipjhvj" path="res://recursos/res_defensor.gd" id="2_vfns5"]
+[ext_resource type="PackedScene" uid="uid://cessko3x41a8t" path="res://base/base.tscn" id="3_2lask"]
+[ext_resource type="Resource" uid="uid://dnhvyoayf0to8" path="res://recursos/defensor/zorro/zorro.tres" id="3_h0wtr"]
+[ext_resource type="Resource" uid="uid://cliyymrjcl4hp" path="res://recursos/defensor/lechuza/lechuza.tres" id="4_34yp4"]
+[ext_resource type="Resource" uid="uid://o53rqi2q5ix8" path="res://recursos/defensor/huina/huina.tres" id="5_7ce3s"]
+[ext_resource type="PackedScene" uid="uid://bwnygv4e87tjc" path="res://puesto.tscn" id="9_34yp4"]
+[ext_resource type="PackedScene" uid="uid://60myhsi7aght" path="res://spawn_animales.tscn" id="9_h0wtr"]
+
+[sub_resource type="Curve2D" id="Curve2D_0ioig"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -41, 111, -39.530704, -77.597305, 39.530704, 77.597305, 439, 190, 76.13321, -83.453705, -76.13321, 83.453705, 200, 350, -92.238304, -7.3205004, 92.238304, 7.3205004, 401, 559, -16.1051, 42.458904, 16.1051, -42.458904, 818, 492, 26.353802, 30.746103, -26.353802, -30.746103, 633, 391, -48.315304, 38.066605, 48.315304, -38.066605, 767, 255, 0, 0, 0, 0, 1124, 256)
+}
+point_count = 8
+
+[node name="Nivel1" type="Node2D" unique_id=243069621]
+
+[node name="GameManager" type="Node" parent="." unique_id=1835225971]
+script = ExtResource("1_xi31o")
+recursos_defensores = Dictionary[String, ExtResource("2_vfns5")]({
+"HUINA": ExtResource("5_7ce3s"),
+"LECHUZA": ExtResource("4_34yp4"),
+"ZORRO": ExtResource("3_h0wtr")
+})
+
+[node name="CaminoEnemigos" type="Path2D" parent="GameManager" unique_id=993170870]
+curve = SubResource("Curve2D_0ioig")
+
+[node name="SpawnEnemigos" parent="GameManager" unique_id=1937644757 node_paths=PackedStringArray("camino_enemigos") instance=ExtResource("2_eciuy")]
+camino_enemigos = NodePath("../CaminoEnemigos")
+
+[node name="Base" parent="GameManager" unique_id=73343959 instance=ExtResource("3_2lask")]
+position = Vector2(1153, 256)
+
+[node name="SpawnAnimales" parent="GameManager" unique_id=41470437 instance=ExtResource("9_h0wtr")]
+
+[node name="UbicacionDefensor" parent="GameManager/SpawnAnimales" unique_id=170568467 instance=ExtResource("9_34yp4")]
+position = Vector2(350, 406)
+
+[node name="UbicacionDefensor2" parent="GameManager/SpawnAnimales" unique_id=1409049474 instance=ExtResource("9_34yp4")]
+position = Vector2(813, 370)
+
+[node name="UbicacionDefensor3" parent="GameManager/SpawnAnimales" unique_id=253488774 instance=ExtResource("9_34yp4")]
+position = Vector2(265, 201)

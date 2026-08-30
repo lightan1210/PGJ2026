@@ -4,7 +4,7 @@ extends Sprite2D
 @export var animaciones: AnimationPlayer
 
 var barra_vida: ProgressBar
-
+var valor_vida: Label
 var ultima_x = 0.0
 
 func _ready() -> void:
@@ -15,8 +15,10 @@ func _ready() -> void:
 	barra_vida = $Vida
 	barra_vida.max_value = logica_enemigo.vida_maxima
 	barra_vida.value = barra_vida.max_value
+	valor_vida = $VidaCantidad
+	valor_vida.text = str(barra_vida.value)
 	
-	logica_enemigo.muerto.connect(_on_muerto)
+	logica_enemigo.llegada_base.connect(_on_llegada_base)
 	
 	logica_enemigo.actualizar_vida.connect(_on_actualizar_vida)
 	
@@ -31,14 +33,14 @@ func _process(_delta: float):
 	elif movimiento_x > 0:
 		flip_h = false
 
-func _on_muerto(dano: int):
+func _on_llegada_base(dano: int):
 	print("danar hogar en ", dano, " puntos")
 	#await animaciones.play("muerte")
 	queue_free()
 
 func _on_actualizar_vida(nueva_vida: int):
 	barra_vida.value = nueva_vida
+	valor_vida.text = str(nueva_vida)
 
 func _on_mirar_derecha(derecha: bool):
-	print(derecha)
 	flip_h = derecha

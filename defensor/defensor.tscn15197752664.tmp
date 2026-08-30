@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://nlqhu6ynh4g6"]
+
+[ext_resource type="Script" uid="uid://do4na8h1mh86o" path="res://defensor/defensor.gd" id="1_ha6y3"]
+[ext_resource type="SpriteFrames" uid="uid://ce4fpy6qf6wk" path="res://recursos/defensor/huina_frames.tres" id="2_7oynh"]
+[ext_resource type="Script" uid="uid://qyb27rjrqrii" path="res://defensor/gr_defensor.gd" id="3_vst17"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s3p1a"]
+radius = 160.0
+
+[sub_resource type="Animation" id="Animation_ffb2q"]
+resource_name = "ataque"
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"ejecutar_ataque"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0sakg"]
+_data = {
+&"ataque": SubResource("Animation_ffb2q")
+}
+
+[node name="Defensor" type="Node2D" unique_id=1968711435 node_paths=PackedStringArray("temporizador")]
+script = ExtResource("1_ha6y3")
+temporizador = NodePath("Timer")
+
+[node name="Sprites" type="AnimatedSprite2D" parent="." unique_id=1118270618 node_paths=PackedStringArray("logica_defensor")]
+scale = Vector2(0.15, 0.15)
+sprite_frames = ExtResource("2_7oynh")
+animation = &"idle"
+script = ExtResource("3_vst17")
+logica_defensor = NodePath("..")
+
+[node name="Area" type="Area2D" parent="." unique_id=372164835]
+scale = Vector2(1.5, 1.5)
+
+[node name="Colision" type="CollisionShape2D" parent="Area" unique_id=137197270]
+shape = SubResource("CircleShape2D_s3p1a")
+
+[node name="Timer" type="Timer" parent="." unique_id=407234780]
+
+[node name="Animaciones" type="AnimationPlayer" parent="." unique_id=463601964]
+libraries/ = SubResource("AnimationLibrary_0sakg")
+
+[connection signal="area_entered" from="Area" to="." method="_on_rango_defensor_entered"]
+[connection signal="area_exited" from="Area" to="." method="_on_rango_defensor_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

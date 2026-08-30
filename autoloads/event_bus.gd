@@ -11,3 +11,6 @@ signal enemigos_desaparecidos
 
 @warning_ignore("unused_signal")
 signal base_destruida
+
+@warning_ignore("unused_signal")
+signal preparar_construccion

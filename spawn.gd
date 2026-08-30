@@ -20,5 +20,4 @@ func _on_timer_timeout():
 		crear_enemigo.emit()
 		enemigos_generados += 1
 	else:
-		temporizador.stop() # Detiene el spawner cuando termina la oleada
-		print("Se spawnearon todos los enemigos")
+		temporizador.stop() 
