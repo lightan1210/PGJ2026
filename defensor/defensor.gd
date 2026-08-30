@@ -23,8 +23,7 @@ func _ready():
 func setup_recurso(_recurso: ResDefensor):
 	dano = _recurso.dano
 	tiempo_espera = _recurso.tiempo_espera_ataque
-	print(tiempo_espera)
-	inicializar.emit(_recurso.sprites, _recurso.tiempo_espera_ataque)
+	inicializar.emit(_recurso.sprites, _recurso.tiempo_espera_ataque, _recurso.radio_area_obsevacion)
 
 func _process(_delta: float):
 	buscar_enemigo()

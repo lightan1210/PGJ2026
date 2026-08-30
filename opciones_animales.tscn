@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://c8l6jpntc2m7y"]
+
+[ext_resource type="Script" uid="uid://ceb67rqs3nsot" path="res://opciones_animales.gd" id="1_2cchr"]
+[ext_resource type="Texture2D" uid="uid://nywvkn8xgahj" path="res://defensor/Huina/Huina_miniatura.png" id="1_m0m5q"]
+[ext_resource type="Script" uid="uid://xyob3a5t0oi7" path="res://opcion_animal.gd" id="1_pdca1"]
+[ext_resource type="Texture2D" uid="uid://6ge627ec5g3c" path="res://defensor/Lechuza/Lechuza_miniatura.png" id="2_apm85"]
+[ext_resource type="Texture2D" uid="uid://cuuoxhgjh00kx" path="res://defensor/Zorro/Zorro_miniatura.png" id="3_pdca1"]
+[ext_resource type="Texture2D" uid="uid://b5hjd8hai0wo5" path="res://cancelar.png" id="4_c3ppe"]
+
+[node name="OpcionesAnimales" type="VBoxContainer" unique_id=1984699854]
+custom_minimum_size = Vector2(32, 128)
+offset_left = -16.0
+offset_top = -70.0
+offset_right = 16.0
+offset_bottom = 70.0
+pivot_offset = Vector2(16, 70)
+size_flags_horizontal = 0
+size_flags_vertical = 8
+script = ExtResource("1_2cchr")
+
+[node name="Opcion1" type="Button" parent="." unique_id=611098066]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+script = ExtResource("1_pdca1")
+miniatura = ExtResource("1_m0m5q")
+animal = "HUINA"
+
+[node name="ImagenAnimal" type="TextureRect" parent="Opcion1" unique_id=867541918]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("4_c3ppe")
+expand_mode = 2
+
+[node name="Opcion2" type="Button" parent="." unique_id=1879178186]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+script = ExtResource("1_pdca1")
+miniatura = ExtResource("2_apm85")
+animal = "LECHUZA"
+
+[node name="ImagenAnimal" type="TextureRect" parent="Opcion2" unique_id=1971432872]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("4_c3ppe")
+expand_mode = 2
+
+[node name="Opcion3" type="Button" parent="." unique_id=1944151043]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+script = ExtResource("1_pdca1")
+miniatura = ExtResource("3_pdca1")
+animal = "ZORRO"
+
+[node name="ImagenAnimal" type="TextureRect" parent="Opcion3" unique_id=1350383160]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("4_c3ppe")
+expand_mode = 2
+
+[node name="Opcion4" type="Button" parent="." unique_id=1230196007]
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+script = ExtResource("1_pdca1")
+
+[node name="ImagenAnimal" type="TextureRect" parent="Opcion4" unique_id=560798939]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 32.0
+pivot_offset = Vector2(16, 16)
+texture = ExtResource("4_c3ppe")
+expand_mode = 2
+
+[connection signal="pressed" from="Opcion1" to="Opcion1" method="_on_pressed"]
+[connection signal="pressed" from="Opcion2" to="Opcion2" method="_on_pressed"]
+[connection signal="pressed" from="Opcion3" to="Opcion3" method="_on_pressed"]
+[connection signal="pressed" from="Opcion4" to="Opcion4" method="_on_pressed"]

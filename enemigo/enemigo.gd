@@ -22,6 +22,7 @@ var vida_actual: int :
 			velocidad = 0.0
 			set_process(false)
 			muerto.emit()
+			EventBus.enemigo_muerto.emit(0)
 			queue_free()
 		
 @export var recompensa: int = 10

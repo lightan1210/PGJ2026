@@ -3,36 +3,61 @@
 [ext_resource type="Script" uid="uid://sowjtscoqv8x" path="res://game_manager.gd" id="1_xi31o"]
 [ext_resource type="PackedScene" uid="uid://cfjlsr150mbvc" path="res://spawn.tscn" id="2_eciuy"]
 [ext_resource type="PackedScene" uid="uid://cessko3x41a8t" path="res://base/base.tscn" id="3_2lask"]
+[ext_resource type="Texture2D" uid="uid://bcw4md0kb0las" path="res://Fondo.png" id="6_kd3qp"]
+[ext_resource type="PackedScene" uid="uid://c3x61obe45k0s" path="res://hud.tscn" id="7_6epq6"]
 [ext_resource type="PackedScene" uid="uid://bwnygv4e87tjc" path="res://puesto.tscn" id="9_34yp4"]
 [ext_resource type="PackedScene" uid="uid://60myhsi7aght" path="res://spawn_animales.tscn" id="9_h0wtr"]
 
 [sub_resource type="Curve2D" id="Curve2D_0ioig"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -41, 111, -39.530704, -77.597305, 39.530704, 77.597305, 439, 190, 76.13321, -83.453705, -76.13321, 83.453705, 200, 350, -92.238304, -7.3205004, 92.238304, 7.3205004, 401, 559, -16.1051, 42.458904, 16.1051, -42.458904, 818, 492, 26.353802, 30.746103, -26.353802, -30.746103, 633, 391, -48.315304, 38.066605, 48.315304, -38.066605, 767, 255, 0, 0, 0, 0, 1124, 256)
+"points": PackedVector2Array(0, 0, 0, 0, 103, 7, -3.2307043, -52.297306, 3.2307043, 52.297306, 128, 370, -125.166794, -5.3537064, 125.166794, 5.3537064, 236, 493, -92.238304, -7.3205004, 92.238304, 7.3205004, 493, 198, -73.3051, -4.8411007, 73.3051, 4.8411007, 685, 231, -50.6462, 13.146103, 50.6462, -13.146103, 885, 496, -10.915306, 77.66661, 10.915306, -77.66661, 1015, 280, 0, 0, 0, 0, 1076, 94)
 }
 point_count = 8
 
 [node name="Nivel1" type="Node2D" unique_id=243069621]
 
-[node name="GameManager" type="Node" parent="." unique_id=1835225971]
+[node name="GameManager" type="Node" parent="." unique_id=1654531981]
 script = ExtResource("1_xi31o")
+rondas = 2
+
+[node name="Mapa" type="TextureRect" parent="GameManager" unique_id=422251814]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_kd3qp")
+expand_mode = 2
+
+[node name="Base" parent="GameManager" unique_id=73343959 instance=ExtResource("3_2lask")]
+z_index = -1
+position = Vector2(1076, 78)
+
+[node name="SpawnAnimales" parent="GameManager" unique_id=41470437 instance=ExtResource("9_h0wtr")]
+z_index = 2
+
+[node name="Puesto" parent="GameManager/SpawnAnimales" unique_id=170568467 instance=ExtResource("9_34yp4")]
+position = Vector2(97, 562)
+
+[node name="Puesto2" parent="GameManager/SpawnAnimales" unique_id=403490545 instance=ExtResource("9_34yp4")]
+position = Vector2(575, 347)
+
+[node name="Puesto3" parent="GameManager/SpawnAnimales" unique_id=539513454 instance=ExtResource("9_34yp4")]
+position = Vector2(893, 292)
+
+[node name="Puesto4" parent="GameManager/SpawnAnimales" unique_id=1558673799 instance=ExtResource("9_34yp4")]
+position = Vector2(243, 309)
+
+[node name="Puesto5" parent="GameManager/SpawnAnimales" unique_id=787290271 instance=ExtResource("9_34yp4")]
+position = Vector2(1029, 566)
+
+[node name="HUD" parent="GameManager" unique_id=401543931 instance=ExtResource("7_6epq6")]
+z_index = 2
 
 [node name="CaminoEnemigos" type="Path2D" parent="GameManager" unique_id=993170870]
+z_index = 1
 curve = SubResource("Curve2D_0ioig")
 
 [node name="SpawnEnemigos" parent="GameManager" unique_id=1937644757 node_paths=PackedStringArray("camino_enemigos") instance=ExtResource("2_eciuy")]
 camino_enemigos = NodePath("../CaminoEnemigos")
-
-[node name="Base" parent="GameManager" unique_id=73343959 instance=ExtResource("3_2lask")]
-position = Vector2(1153, 256)
-
-[node name="SpawnAnimales" parent="GameManager" unique_id=41470437 instance=ExtResource("9_h0wtr")]
-
-[node name="Puesto" parent="GameManager/SpawnAnimales" unique_id=170568467 instance=ExtResource("9_34yp4")]
-position = Vector2(216, 212)
-
-[node name="Puesto2" parent="GameManager/SpawnAnimales" unique_id=403490545 instance=ExtResource("9_34yp4")]
-position = Vector2(362, 405)
-
-[node name="Puesto3" parent="GameManager/SpawnAnimales" unique_id=539513454 instance=ExtResource("9_34yp4")]
-position = Vector2(832, 362)
+enemigos_por_oleada = 20

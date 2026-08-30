@@ -23,9 +23,13 @@ tracks/0/keys = {
 }]
 }
 
+[sub_resource type="Animation" id="Animation_g553c"]
+resource_name = "idle"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0sakg"]
 _data = {
-&"ataque": SubResource("Animation_ffb2q")
+&"ataque": SubResource("Animation_ffb2q"),
+&"idle": SubResource("Animation_g553c")
 }
 
 [node name="Defensor" type="Node2D" unique_id=1968711435 node_paths=PackedStringArray("temporizador")]
@@ -34,7 +38,7 @@ temporizador = NodePath("Timer")
 
 [node name="Sprites" type="AnimatedSprite2D" parent="." unique_id=1118270618]
 scale = Vector2(0.15, 0.15)
-animation = &"idle"
+animation = &""
 script = ExtResource("3_vst17")
 
 [node name="Area" type="Area2D" parent="." unique_id=372164835]

@@ -11,10 +11,10 @@ func _ready():
 	logica_padre = get_parent()
 	for puesto in get_children():
 		puestos.append(puesto)
-	logica_padre.crear_enemigo.connect(spawn)
+	logica_padre.crear_defensor.connect(spawn)
 
 func spawn(nombre_animal: String, puesto: Puesto):
-	var datos_nuevo_defensor = catalogo.ANIMALES[nombre_animal].duplicate()
+	var datos_nuevo_defensor = catalogo.ANIMALES[nombre_animal].duplicate(true)
 	var nuevo_defensor = load("res://defensor/defensor.tscn").instantiate()
 	nuevo_defensor.global_position = puesto.global_position
 	puesto.visible = false

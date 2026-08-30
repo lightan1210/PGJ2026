@@ -5,7 +5,6 @@ class_name Spawn
 @export var temporizador: Timer
 @export var camino_enemigos: Path2D
 
-@export var tiempo_entre_enemigos: float = 1.0
 @export var enemigos_por_oleada: int = 5
 var enemigos_generados: int
 

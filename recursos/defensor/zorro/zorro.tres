@@ -6,6 +6,7 @@
 [resource]
 script = ExtResource("2_ibgrf")
 sprites = ExtResource("3_ibgrf")
+radio_area_obsevacion = 140.0
 dano = 1
-tiempo_espera_ataque = 0.25
+tiempo_espera_ataque = 0.7
 metadata/_custom_type_script = "uid://bn5051dipjhvj"

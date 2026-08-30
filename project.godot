@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="invasion del pueblo"
-run/main_scene="uid://bewmt6yskr1y5"
+run/main_scene="uid://xd7hhwsl2r0u"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 

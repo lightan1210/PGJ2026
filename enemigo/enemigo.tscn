@@ -50,12 +50,12 @@ _data = {
 }
 
 [node name="Enemigo" type="PathFollow2D" unique_id=1484363788]
-z_index = 2
+z_index = 3
 rotates = false
 loop = false
 script = ExtResource("1_becj5")
-velocidad = 250.0
-vida_maxima = 1
+velocidad = 100.0
+vida_maxima = 3
 
 [node name="Imagen" type="Sprite2D" parent="." unique_id=2060613796 node_paths=PackedStringArray("animaciones")]
 scale = Vector2(0.15, 0.15)

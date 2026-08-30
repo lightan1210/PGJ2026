@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://i1xmw2cp4y3j"]
+
+[ext_resource type="Texture2D" uid="uid://bcxbo5qaikqul" path="res://game_over.png" id="1_y26ei"]
+[ext_resource type="Script" uid="uid://bl85b6rtys3hk" path="res://game_over.gd" id="1_yxx3c"]
+
+[node name="GameOver" type="Control" unique_id=1254871594]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yxx3c")
+
+[node name="Visual" type="TextureRect" parent="." unique_id=285239560]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_y26ei")
+expand_mode = 2
+
+[node name="Menu" type="Button" parent="Visual" unique_id=457363095]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4
+anchor_top = 0.664
+anchor_right = 0.596
+anchor_bottom = 0.789
+pivot_offset = Vector2(112.896, 45.5)
+
+[node name="Cerrar" type="Button" parent="Visual" unique_id=1958731104]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.409
+anchor_top = 0.856
+anchor_right = 0.584
+anchor_bottom = 0.956
+pivot_offset = Vector2(112.896, 45.5)
+
+[connection signal="pressed" from="Visual/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="Visual/Cerrar" to="." method="_on_cerrar_pressed"]

@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://xd7hhwsl2r0u"]
+
+[ext_resource type="Texture2D" uid="uid://b0we3d6er1aqu" path="res://menu.png" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://cqs6267fjjx7d" path="res://menu.gd" id="1_ouk20"]
+[ext_resource type="Texture2D" uid="uid://bf7bkbsn8ivy7" path="res://instrucciones.png" id="3_mae5d"]
+[ext_resource type="Texture2D" uid="uid://w3oiaxfxehcy" path="res://creditos.png" id="4_4hy44"]
+
+[node name="Menu" type="Control" unique_id=453832615]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ouk20")
+
+[node name="Visual" type="TextureRect" parent="." unique_id=360431724]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(576, 324)
+mouse_filter = 2
+texture = ExtResource("1_lti8b")
+expand_mode = 2
+
+[node name="Jugar" type="Button" parent="Visual" unique_id=85312286]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.357
+anchor_top = 0.393
+anchor_right = 0.642
+anchor_bottom = 0.513
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(164, 38.5)
+
+[node name="Instrucciones" type="Button" parent="Visual" unique_id=659355932]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.336
+anchor_top = 0.59
+anchor_right = 0.671
+anchor_bottom = 0.709
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(193, 39)
+
+[node name="TextoInstrucciones" type="TextureRect" parent="Visual" unique_id=2089814164]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("3_mae5d")
+expand_mode = 2
+
+[node name="Volver" type="Button" parent="Visual/TextoInstrucciones" unique_id=578243121]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.418
+anchor_top = 0.826
+anchor_right = 0.584
+anchor_bottom = 0.936
+
+[node name="Creditos" type="Button" parent="Visual" unique_id=2132518117]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.355
+anchor_top = 0.754
+anchor_right = 0.646
+anchor_bottom = 0.861
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(167, 35)
+
+[node name="TextoCreditos" type="TextureRect" parent="Visual" unique_id=1103239908]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("4_4hy44")
+expand_mode = 2
+
+[node name="Volver" type="Button" parent="Visual/TextoCreditos" unique_id=360445130]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.418
+anchor_top = 0.826
+anchor_right = 0.584
+anchor_bottom = 0.936
+
+[connection signal="pressed" from="Visual/Jugar" to="." method="_on_jugar_pressed"]
+[connection signal="pressed" from="Visual/Instrucciones" to="." method="_on_instrucciones_pressed"]
+[connection signal="pressed" from="Visual/TextoInstrucciones/Volver" to="." method="_on_volver_pressed"]
+[connection signal="pressed" from="Visual/Creditos" to="." method="_on_creditos_pressed"]
+[connection signal="pressed" from="Visual/TextoCreditos/Volver" to="." method="_on_volver_pressed"]
