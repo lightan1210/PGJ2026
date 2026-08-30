@@ -11,13 +11,18 @@ signal mirar_derecha(derecha: bool)
 
 @export var velocidad: float = 450.0
 @export var vida_maxima: int = 5
+@export var chillidos: Array[AudioStreamWAV]
 
 var ultima_x = 0.0
+
+@onready var sonido = $Sonido
 
 var vida_actual: int :
 	set(nueva_vida):
 		vida_actual = nueva_vida
 		actualizar_vida.emit(vida_actual)
+		sonido.stream = chillidos[randi_range(0,1)]
+		sonido.play()
 		if(!vida_actual):
 			velocidad = 0.0
 			set_process(false)
@@ -29,6 +34,8 @@ var vida_actual: int :
 @export var dano: int = 1
 
 func _ready():
+	sonido.stream = chillidos[randi_range(0,1)]
+	sonido.play()
 	vida_actual = vida_maxima
 
 func _process(delta: float) -> void:
