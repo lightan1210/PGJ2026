@@ -63,7 +63,7 @@ func iniciar_juego():
 		actualizar_ronda.emit(ronda_actual)
 		
 	print("JUEGO TERMINADO")
-	get_tree().quit()
+	get_tree().change_scene_to_file("res://menu.tscn")
 	
 func _on_enemigo_fuera(_dano):
 	enemigos_ronda_actual += 1

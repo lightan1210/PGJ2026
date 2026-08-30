@@ -11,16 +11,21 @@
 [ext_resource type="Texture2D" uid="uid://bk5mqhsuotp7d" path="res://enemigo/assets/fotogramas/fotograma0006.png" id="9_5jrdy"]
 [ext_resource type="Texture2D" uid="uid://c3f8sq0g6q35p" path="res://enemigo/assets/fotogramas/fotograma0007.png" id="10_jt8j5"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1a6m3"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_helqk"]
 bg_color = Color(1, 0, 0, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
 border_width_bottom = 5
+border_color = Color(0.8, 0.8, 0.8, 0)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100
 corner_radius_bottom_left = 100
+shadow_color = Color(0, 0, 0, 0)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s3efq"]
 radius = 54.34151
@@ -74,9 +79,11 @@ offset_bottom = -235.0
 grow_horizontal = 2
 pivot_offset = Vector2(512, 64)
 theme_override_font_sizes/font_size = 64
+theme_override_styles/background = SubResource("StyleBoxFlat_1a6m3")
 theme_override_styles/fill = SubResource("StyleBoxFlat_helqk")
 max_value = 10.0
 step = 1.0
+value = 10.0
 show_percentage = false
 
 [node name="VidaCantidad" type="Label" parent="Imagen" unique_id=1404060465]
